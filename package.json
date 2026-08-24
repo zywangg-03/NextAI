@@ -1,25 +1,28 @@
 {
   "name": "nextai",
-  "version": "1.0.0",
-  "description": "A comprehensive full-stack AI agent for PDF document inquiries (RAG with Claude + LangChain)",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Retrieval-augmented PDF question answering with citation-grounded streaming responses",
   "type": "module",
-  "main": "src/index.js",
+  "workspaces": [
+    "server",
+    "client"
+  ],
   "scripts": {
-    "start": "node src/index.js",
-    "dev": "node --watch src/index.js"
+    "dev": "concurrently -k -n server,client -c cyan,magenta \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --workspace @nextai/server",
+    "dev:client": "npm run dev --workspace @nextai/client",
+    "start": "npm run start --workspace @nextai/server",
+    "build": "npm run build --workspace @nextai/client",
+    "benchmark": "node server/scripts/compare-splitters.js",
+    "lint": "npm run lint --workspace @nextai/client",
+    "test": "npm run test --workspace @nextai/server",
+    "check": "npm run lint && npm test && npm run build"
   },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^0.65.0",
-    "@langchain/community": "^0.3.24",
-    "@langchain/core": "^0.3.40",
-    "@langchain/openai": "^0.3.16",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "https-proxy-agent": "^9.1.0",
-    "langchain": "^0.3.9",
-    "multer": "^1.4.5-lts.1",
-    "pdf-parse": "^1.1.1",
-    "undici": "^7.2.0"
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }
